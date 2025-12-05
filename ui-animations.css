@@ -1,0 +1,720 @@
+/* ===================================
+   UI ANIMATIONS & MICRO-INTERACTIONS
+   Modern hover effects and animations for SmartGear
+   =================================== */
+
+/* Smooth scroll for entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Global transition improvements */
+* {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Remove transition from specific elements for performance */
+.carousel-inner,
+.carousel-item,
+img {
+  transition: none;
+}
+
+/* ===================================
+   NAVBAR ANIMATIONS
+   =================================== */
+
+/* Navbar container - subtle shadow on scroll */
+.simple-nav {
+  transition: box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.simple-nav.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Navbar links - underline animation */
+.nav-links a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #db4444;
+  transition: width 0.3s ease, left 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+.nav-links a:hover {
+  color: #db4444;
+  transform: translateY(-2px);
+}
+
+/* Navbar icons - bounce and scale effect */
+.nav-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.nav-icon:hover {
+  transform: scale(1.2) rotate(5deg);
+  color: #db4444;
+}
+
+.nav-icon:active {
+  transform: scale(0.95);
+}
+
+/* Cart badge - pulse animation */
+.cart-badge {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Cart icon special hover */
+.cart-icon:hover .cart-badge {
+  animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  25% {
+    transform: translateY(-5px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(-3px);
+  }
+}
+
+/* Search bar - focus animation */
+.nav-search input {
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.nav-search input:focus {
+  transform: scale(1.05);
+  border-color: #db4444;
+  box-shadow: 0 4px 15px rgba(219, 68, 68, 0.2);
+}
+
+/* ===================================
+   BUTTON ANIMATIONS
+   =================================== */
+
+/* Primary buttons - gradient shift and lift */
+.btn-primary,
+.btn.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #db4444 0%, #ff6b6b 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(219, 68, 68, 0.3);
+  transition: all 0.4s ease;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(219, 68, 68, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(219, 68, 68, 0.3);
+}
+
+/* Outline buttons - fill effect */
+.btn-outline-primary {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: color 0.4s ease;
+}
+
+.btn-outline-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: #db4444;
+  transition: width 0.4s ease;
+  z-index: -1;
+}
+
+.btn-outline-primary:hover::before {
+  width: 100%;
+}
+
+.btn-outline-primary:hover {
+  color: white;
+  border-color: #db4444;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(219, 68, 68, 0.3);
+}
+
+/* Ripple effect for all buttons */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Back to top button - slide in effect */
+.back-to-top-btn {
+  opacity: 0;
+  transform: translateY(100px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.back-to-top-btn.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.back-to-top-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ===================================
+   PRODUCT CARD ANIMATIONS
+   =================================== */
+
+/* Product card - 3D hover effect */
+.product-card,
+.card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.product-card:hover,
+.card:hover {
+  transform: translateY(-10px) rotateX(2deg);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Product image - zoom effect */
+.product-card img,
+.card img {
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover img,
+.card:hover img {
+  transform: scale(1.1);
+}
+
+/* Product card overlay - fade in */
+.product-card .card-body {
+  transition: background 0.3s ease;
+}
+
+.product-card:hover .card-body {
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9));
+}
+
+/* Add to cart button - slide up effect */
+.add-to-cart-btn {
+  transition: all 0.3s ease;
+}
+
+.product-card .add-to-cart-btn {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.product-card:hover .add-to-cart-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Wishlist icon - heart beat */
+.wishlist-icon,
+.fa-heart {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.wishlist-icon:hover,
+.fa-heart:hover {
+  transform: scale(1.3);
+  color: #db4444;
+  animation: heartBeat 0.8s ease;
+}
+
+@keyframes heartBeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.3);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  75% {
+    transform: scale(1.25);
+  }
+}
+
+/* Product price - highlight animation */
+.product-price,
+.card-text {
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.product-card:hover .product-price {
+  color: #db4444;
+  font-weight: 600;
+  transform: scale(1.05);
+}
+
+/* ===================================
+   CATEGORY CARD ANIMATIONS
+   =================================== */
+
+.category-card {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.category-icon {
+  transition: transform 0.5s ease;
+}
+
+.category-card:hover .category-icon {
+  transform: rotate(360deg) scale(1.2);
+}
+
+/* ===================================
+   CAROUSEL ENHANCEMENTS
+   =================================== */
+
+.carousel-item {
+  transition: transform 0.6s ease-in-out;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.carousel-indicators button {
+  transition: all 0.3s ease;
+}
+
+.carousel-indicators button:hover {
+  transform: scale(1.3);
+}
+
+/* ===================================
+   FORM ANIMATIONS
+   =================================== */
+
+/* Input fields - glow effect */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  transition: all 0.3s ease;
+  border: 2px solid #e0e0e0;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #db4444;
+  box-shadow: 0 0 0 3px rgba(219, 68, 68, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Label float animation */
+.form-label {
+  transition: all 0.3s ease;
+}
+
+/* ===================================
+   MODAL ANIMATIONS
+   =================================== */
+
+.modal.fade .modal-dialog {
+  transition: transform 0.4s ease-out;
+  transform: scale(0.8) translateY(-50px);
+}
+
+.modal.show .modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+/* ===================================
+   LOADING ANIMATIONS
+   =================================== */
+
+/* Spinner */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Skeleton loading */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* ===================================
+   FOOTER ANIMATIONS
+   =================================== */
+
+.footer-links li a {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.footer-links li a::before {
+  content: '→';
+  position: absolute;
+  left: -20px;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.footer-links li a:hover::before {
+  left: -15px;
+  opacity: 1;
+}
+
+.footer-links li a:hover {
+  transform: translateX(5px);
+  color: #db4444;
+}
+
+/* Social links - rotate and scale */
+.social-link {
+  transition: all 0.4s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-5px) rotate(360deg) scale(1.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Newsletter form - expand effect */
+.newsletter-input {
+  transition: all 0.3s ease;
+}
+
+.newsletter-input:focus {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(219, 68, 68, 0.2);
+}
+
+.newsletter-btn {
+  transition: all 0.3s ease;
+}
+
+.newsletter-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(219, 68, 68, 0.3);
+}
+
+/* ===================================
+   BADGE ANIMATIONS
+   =================================== */
+
+.badge {
+  transition: all 0.3s ease;
+}
+
+.badge:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Pulse animation for special offers */
+.pulse-btn {
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(219, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(219, 68, 68, 0.8);
+  }
+}
+
+/* ===================================
+   RESPONSIVE ANIMATIONS
+   =================================== */
+
+/* Mobile menu slide */
+.mobile-menu {
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Reduce animations on mobile for performance */
+@media (max-width: 768px) {
+  * {
+    transition-duration: 0.2s !important;
+  }
+  
+  .product-card:hover,
+  .card:hover {
+    transform: translateY(-5px);
+  }
+  
+  /* Disable 3D effects on mobile */
+  .category-card:hover {
+    transform: translateY(-10px);
+  }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===================================
+   TOAST NOTIFICATIONS
+   =================================== */
+
+.toast-container {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast-notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 300px;
+  padding: 15px 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  animation: slideInRight 0.4s ease-out;
+}
+
+.toast-notification:hover {
+  transform: translateX(-5px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+}
+
+.toast-success {
+  border-left: 4px solid #00d656;
+}
+
+.toast-error {
+  border-left: 4px solid #db4444;
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast-content i {
+  font-size: 20px;
+}
+
+.toast-success i {
+  color: #00d656;
+}
+
+.toast-error i {
+  color: #db4444;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.3s ease;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast-close:hover {
+  color: #333;
+}
+
+/* ===================================
+   UTILITY ANIMATIONS
+   =================================== */
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* Slide in from left */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+/* Slide in from right */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+/* Scale up animation */
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scale-up {
+  animation: scaleUp 0.4s ease-out;
+}
+

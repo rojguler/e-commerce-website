@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Gear</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="productsdata.js"></script>
+    <script src="Products.js"></script>
+    <link rel="stylesheet" href="styles.css"/>
+    <link rel="stylesheet" href="navbar-styles.css"/>
+    <link rel="stylesheet" href="ui-animations.css"/>
+    <link rel="stylesheet" href="glassmorphism-effects.css"/>
+    <link rel="stylesheet" href="badges-social-proof.css"/>
+    <link rel="stylesheet" href="loading-animations.css"/>
+    <link rel="stylesheet" href="scroll-animations.css"/>
+    <link rel="stylesheet" href="advanced-features.css"/>
+    <link rel="stylesheet" href="footer-modern.css"/>
+</head>
+<body>
+    <!-- Navbar will be loaded here -->
+    <div class="navbar-include"></div>
+
+    <!-- Products Hero Section -->
+    <section class="products-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Discover Our Products</h1>
+                        <p class="hero-subtitle">Explore our wide range of premium technology products</p>
+                        <div class="hero-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">500+</span>
+                                <span class="stat-label">Products</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">50+</span>
+                                <span class="stat-label">Brands</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">24/7</span>
+                                <span class="stat-label">Support</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="hero-image">
+                        <div class="floating-card">
+                            <i class="fas fa-laptop"></i>
+                            <span>Gaming</span>
+                        </div>
+                        <div class="floating-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Phones</span>
+                        </div>
+                        <div class="floating-card">
+                            <i class="fas fa-desktop"></i>
+                            <span>Computers</span>
+                        </div>
+                        <div class="floating-card">
+                            <i class="fas fa-headphones"></i>
+                            <span>Accessories</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Filter Section -->
+    <section class="products-filter">
+        <div class="container">
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="all">All Categories</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="phones">Phones</option>
+                        <option value="computers">Computers</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select id="sortFilter" class="filter-select">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="newest">Newest</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>Price Range:</label>
+                    <input type="range" id="priceRange" class="price-slider" min="0" max="5000" value="5000">
+                    <span class="price-display">$0 - $<span id="maxPrice">5000</span></span>
+                </div>
+
+                <div class="filter-actions">
+                    <button class="btn btn-outline-primary" id="clearFilters">Clear Filters</button>
+                    <button class="btn btn-primary" id="applyFilters">Apply</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid Section -->
+    <section class="products-grid-section">
+        <div class="container">
+            <div class="products-header">
+                <h2 class="section-title">All Products</h2>
+                <div class="view-options">
+                    <button class="view-btn active" data-view="grid">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="products-container">
+                <div class="row" id="products-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+
+            <div class="load-more-container">
+                <button class="btn btn-outline-primary load-more-btn" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> Load More Products
+                </button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Modal for Product Details -->
+    <div class="modal fade" id="productDetailsModal" tabindex="-1" aria-labelledby="productDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productDetailsModalLabel">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="modalProductImage"></div>
+                    <div id="modalProductTitle"></div>
+                    <div id="modalProductDescription"></div>
+                    <div id="modalProductPrice"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary add-to-cart-btn">Add to Cart</button>
+                    <button type="button" class="btn add-to-wishlist-btn">
+                        <img src="Gallery/Icons/heart.png" alt="Wishlist" class="wishlist-icon" />
+                        Add to Wishlist
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Back to top button -->
+    <button id="backToTop" class="back-to-top-btn">↑ Back to Top</button>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const backToTopBtn = document.getElementById("backToTop");
+
+            // Show or hide button based on scroll position
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.add("show");
+                } else {
+                    backToTopBtn.classList.remove("show");
+                }
+            });
+
+            // Scroll to top when button is clicked
+            backToTopBtn.addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                });
+            });
+        });
+    </script>
+
+    <!-- Footer Include -->
+    <div class="footer-include"></div>
+  
+    <!-- Modal - Privacy Policy -->
+    <div class="modal footer-modal" id="privacyModal" tabindex="-1" role="dialog" aria-labelledby="privacyModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="privacyModalLabel">Privacy Policy</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <p><strong>Introduction</strong></p>
+              <p>At Smart Gear, we are committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your personal information when you visit and use our website.</p>
+      
+              <p><strong>Information We Collect</strong></p>
+              <ul>
+                <li>Personal information such as name, email address, and payment details when you make a purchase.</li>
+                <li>Non-personal information like browsing behavior and site interaction data.</li>
+              </ul>
+      
+              <p><strong>How We Use Your Information</strong></p>
+              <ul>
+                <li>To process your orders and provide customer support.</li>
+                <li>To send updates about our products, promotions, and services (only if you opt-in).</li>
+                <li>To improve our website's functionality and user experience.</li>
+              </ul>
+      
+              <p><strong>How We Protect Your Data</strong></p>
+              <p>We use industry-standard encryption and secure servers to protect your personal and financial information. We do not share your information with third parties except as necessary for processing your orders or complying with legal obligations.</p>
+      
+              <p><strong>Contact Us</strong></p>
+              <p>If you have any questions or concerns about our privacy practices, please contact us at <a href="mailto:smartgear@gmail.com">smartgear@gmail.com</a>.</p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+    </div>
+  
+    <!-- Modal - Terms of Use -->
+    <div class="modal footer-modal" id="termsModal" tabindex="-1" role="dialog" aria-labelledby="termsModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="termsModalLabel">Terms of Use</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <p><strong>Introduction</strong></p>
+              <p>By accessing or using the Smart Gear website, you agree to be bound by these Terms of Use. Please read them carefully.</p>
+      
+              <p><strong>Eligibility</strong></p>
+              <p>You must be at least 18 years old to place an order on our website. If you are under 18, you may only use the website under the supervision of a parent or guardian.</p>
+      
+              <p><strong>Orders and Payments</strong></p>
+              <p>All orders are subject to availability. We reserve the right to cancel or refuse any order at our discretion. Payment for orders must be completed through our secure payment system.</p>
+      
+              <p><strong>Returns and Refunds</strong></p>
+              <p>If you are not satisfied with your purchase, you may return it within 30 days for a full refund. Please review our full return policy for details.</p>
+      
+              <p><strong>Intellectual Property</strong></p>
+              <p>The content, logos, designs, and trademarks on the Smart Gear website are protected by copyright law and may not be used without permission.</p>
+      
+              <p><strong>Limitation of Liability</strong></p>
+              <p>Smart Gear will not be liable for any indirect, incidental, or consequential damages resulting from the use of our website or products.</p>
+      
+              <p><strong>Governing Law</strong></p>
+              <p>These Terms of Use will be governed by and construed in accordance with the laws of the jurisdiction in which Smart Gear operates.</p>
+              
+              <p><strong>Contact Us</strong></p>
+              <p>If you have any questions about our Terms of Use, please contact us at <a href="mailto:smartgear@gmail.com">smartgear@gmail.com</a>.</p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+    </div>
+  
+    <!-- Modal - FAQs -->
+    <div class="modal footer-modal" id="faqModal" tabindex="-1" role="dialog" aria-labelledby="faqModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="faqModalLabel">Frequently Asked Questions (FAQs)</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <p><strong>1. How do I place an order?</strong></p>
+              <p>To place an order, simply browse our products, select your desired items, and click "Add to Cart". Then proceed to checkout and enter your payment and shipping details.</p>
+      
+              <p><strong>2. What payment methods do you accept?</strong></p>
+              <p>We accept all major credit cards, PayPal, and other secure payment methods.</p>
+      
+              <p><strong>3. How long will it take for my order to be shipped?</strong></p>
+              <p>Orders are typically processed within 1-2 business days, and delivery times vary based on your location. You will receive a tracking number once your order ships.</p>
+      
+              <p><strong>4. Can I change or cancel my order after placing it?</strong></p>
+              <p>Unfortunately, once an order is placed, we cannot change or cancel it. Please double-check your order before submitting it. If there are any issues, please contact us immediately.</p>
+      
+              <p><strong>5. Do you offer international shipping?</strong></p>
+              <p>Yes, we offer international shipping to select countries. Shipping rates may vary based on your location.</p>
+      
+              <p><strong>6. What should I do if I receive a damaged item?</strong></p>
+              <p>If you receive a damaged or defective item, please contact us within 7 days of receiving your order, and we will arrange a replacement or refund.</p>
+              
+              <p><strong>Contact Us</strong></p>
+              <p>If you have further questions, feel free to contact us at <a href="mailto:smartgear@gmail.com">smartgear@gmail.com</a>.</p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+    </div>
+  
+    <script>
+        // Subscription button click event
+        document.getElementById('subscribeButton').addEventListener('click', function () {
+            const emailInput = document.getElementById('emailInput').value;
+            if (emailInput) {
+                alert(`You have successfully subscribed with your email (${emailInput})`);
+            } else {
+                alert('Please enter your email address.');
+            }
+        });
+    </script>
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+    
+    <script src="config.js"></script>
+    <script src="navbar-include.js"></script>
+    <script src="shared.js"></script>
+    <script src="cart.js"></script>
+    <script src="ui-enhancements.js"></script>
+    <script src="product-card-enhancements.js"></script>
+    <script src="ui-interactions.js"></script>
+    <script src="glassmorphism-init.js"></script>
+    <script src="badges-social-proof.js"></script>
+    <script src="advanced-features.js"></script>
+    <script src="footer-include.js"></script>
+    <script src="footer-modern.js"></script>
+</body>
+</html>

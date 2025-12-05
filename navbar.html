@@ -1,0 +1,55 @@
+<!-- Simple Clean Navbar -->
+<nav class="simple-nav">
+  <div class="nav-container">
+    <!-- Logo -->
+    <div class="nav-logo">
+      <a href="homepage.html">SmartGear</a>
+    </div>
+    
+    <!-- Navigation Links -->
+    <div class="nav-links">
+      <a href="homepage.html">Home</a>
+      <a href="Products.html">Products</a>
+    </div>
+    
+    <!-- Search Bar -->
+    <div class="nav-search">
+      <input type="text" placeholder="Search products..." id="searchInput" oninput="searchProducts()">
+      <div id="searchResults" class="search-results"></div>
+    </div>
+    
+    <!-- Right Side Icons -->
+    <div class="nav-icons">
+      <a href="account.html" class="nav-icon" title="My Account">
+        <i class="fas fa-user"></i>
+      </a>
+      <a href="wishlist.html" class="nav-icon">
+        <i class="fas fa-heart"></i>
+      </a>
+      <a href="cart.html" class="nav-icon cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-badge">0</span>
+      </a>
+      <!-- Logout Button (shows when logged in) -->
+      <button class="nav-icon logout-btn" onclick="logout()" title="Logout" id="logoutBtn" style="display: none; background: none; border: none; color: #6b7280;">
+        <i class="fas fa-sign-out-alt"></i>
+      </button>
+      <button class="nav-menu-btn" onclick="toggleMobileMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="homepage.html">Home</a>
+    <a href="Products.html">Products</a>
+    <a href="account.html">My Account</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="cart.html">Cart</a>
+    <a href="About.html">About</a>
+    <a href="contactusmain.html">Contact</a>
+    <a href="login.html" id="mobileLoginLink">Login</a>
+    <a href="#" onclick="logout(); return false;" id="mobileLogoutLink" style="display: none;">Logout</a>
+  </div>
+</nav>

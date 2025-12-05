@@ -1,0 +1,118 @@
+/* About Page Styles - Apple Minimal Design */
+
+.about-section {
+  background-color: #ffffff;
+  padding: 60px 20px;
+}
+
+.about-section h1 {
+  color: #111827;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.about-section h2 {
+  font-size: 1.25rem;
+  color: #6b7280;
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+
+.about-section img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+.about-section .row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.about-section .col-md-3 img {
+  width: 250px;
+  height: auto;
+}
+
+.about-section .col-md-5 {
+  text-align: left;
+}
+
+.about-section .col-md-5 h3 {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  color: #374151;
+  font-weight: 400;
+}
+
+@media (max-width: 768px) {
+  .about-section .row {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .about-section .col-md-5 {
+    text-align: center;
+  }
+  
+  .about-section h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Stats Section - Apple minimal */
+.stats-section {
+  background: #f9fafb;
+  padding: 60px 0;
+}
+
+.stats-section h3 {
+  font-family: var(--font-main);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #E11D48;
+  letter-spacing: -1px;
+}
+
+.stats-section p {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 400;
+  color: #6b7280;
+}
+
+/* Team Section */
+.team-section {
+  padding: 60px 0;
+  background: #ffffff;
+}
+
+.team-section img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #e5e7eb;
+}
+
+.team-section h5 {
+  font-family: var(--font-main);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 16px;
+}
+
+.team-section p {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 400;
+  color: #6b7280;
+}

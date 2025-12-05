@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Address Book - SmartGear</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"/>
+    <link rel="stylesheet" href="navbar-styles.css"/>
+    <link rel="stylesheet" href="footer-modern.css"/>
+    
+    <!-- Address Book Specific Styles -->
+    <style>
+        /* Hero Section - Apple minimal */
+        .address-hero {
+            background: #ffffff;
+            color: #111827;
+            padding: 80px 0 60px;
+            margin-bottom: 40px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .address-hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .address-hero h1 i {
+            color: #E11D48;
+        }
+
+        .address-hero p {
+            font-size: 18px;
+            color: #6b7280;
+        }
+
+        /* Address Cards Grid */
+        .addresses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        /* Address Card */
+        .address-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .address-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            border-color: #db4444;
+        }
+
+        /* Address Type Badge */
+        .address-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .address-type.home {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .address-type.work {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .address-type.other {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .address-type.default {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        /* Address Details */
+        .address-details h5 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .address-text {
+            color: #5a6c7d;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .address-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #5a6c7d;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .address-phone i {
+            color: #db4444;
+        }
+
+        /* Action Buttons */
+        .address-actions {
+            display: flex;
+            gap: 8px;
+            padding-top: 16px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-edit {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .btn-edit:hover {
+            background: #1976d2;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #ffebee;
+            color: #d32f2f;
+        }
+
+        .btn-delete:hover {
+            background: #d32f2f;
+            color: white;
+        }
+
+        .btn-default {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .btn-default:hover {
+            background: #4caf50;
+            color: white;
+        }
+
+        /* Add New Address Card */
+        .add-address-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            border: 2px dashed #adb5bd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            min-height: 280px;
+        }
+
+        .add-address-card:hover {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-color: #1976d2;
+            transform: translateY(-4px);
+        }
+
+        .add-address-icon {
+            width: 64px;
+            height: 64px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .add-address-icon i {
+            font-size: 24px;
+            color: #1976d2;
+        }
+
+        .add-address-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        /* Modal Styles - Apple minimal */
+        .modal-content {
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .modal-header {
+            background: #ffffff;
+            color: #111827;
+            border-radius: 16px 16px 0 0;
+            padding: 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .modal-title {
+            color: #111827;
+            font-weight: 700;
+        }
+
+        .modal-title i {
+            color: #E11D48;
+        }
+
+        .modal-header .btn-close {
+            opacity: 0.5;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            padding: 32px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            padding: 12px 16px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #E11D48;
+            box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+        }
+
+        .form-check-input:checked {
+            background-color: #E11D48;
+            border-color: #E11D48;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state-icon {
+            font-size: 80px;
+            color: #dee2e6;
+            margin-bottom: 24px;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #495057;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #6c757d;
+            font-size: 16px;
+            margin-bottom: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .addresses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .address-hero h1 {
+                font-size: 2rem;
+            }
+
+            .modal-body {
+                padding: 24px;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading-spinner.show {
+            display: block;
+        }
+
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar-include"></div>
+
+    <!-- Hero Section -->
+    <section class="address-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1><i class="fas fa-map-marker-alt me-3"></i>My Address Book</h1>
+                    <p>Manage your delivery addresses for faster checkout</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <button class="btn btn-light btn-lg" onclick="openAddressModal()">
+                        <i class="fas fa-plus me-2"></i>Add New Address
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Addresses Section -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Loading Spinner -->
+            <div class="loading-spinner" id="loadingSpinner">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+
+            <!-- Addresses Grid -->
+            <div class="addresses-grid" id="addressesGrid">
+                <!-- Addresses will be loaded here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <h3>No Addresses Saved</h3>
+                <p>Add your first delivery address to get started</p>
+                <button class="btn btn-primary btn-lg" onclick="openAddressModal()">
+                    <i class="fas fa-plus me-2"></i>Add Address
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add/Edit Address Modal -->
+    <div class="modal fade" id="addressModal" tabindex="-1" aria-labelledby="addressModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addressModalLabel">
+                        <i class="fas fa-map-marker-alt me-2"></i>Add New Address
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addressForm">
+                        <input type="hidden" id="addressId">
+                        
+                        <div class="row g-3">
+                            <!-- Address Type -->
+                            <div class="col-md-6">
+                                <label for="addressType" class="form-label">
+                                    <i class="fas fa-tag me-1"></i>Address Type
+                                </label>
+                                <select class="form-select" id="addressType" required>
+                                    <option value="home">Home</option>
+                                    <option value="work">Work</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <!-- Recipient Name -->
+                            <div class="col-md-6">
+                                <label for="recipientName" class="form-label">
+                                    <i class="fas fa-user me-1"></i>Recipient Name
+                                </label>
+                                <input type="text" class="form-control" id="recipientName" placeholder="John Doe" required>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="col-md-6">
+                                <label for="phoneNumber" class="form-label">
+                                    <i class="fas fa-phone me-1"></i>Phone Number
+                                </label>
+                                <input type="tel" class="form-control" id="phoneNumber" placeholder="+90 555 123 4567" required>
+                            </div>
+
+                            <!-- City -->
+                            <div class="col-md-6">
+                                <label for="city" class="form-label">
+                                    <i class="fas fa-city me-1"></i>City
+                                </label>
+                                <input type="text" class="form-control" id="city" placeholder="Nicosia" required>
+                            </div>
+
+                            <!-- Street Address -->
+                            <div class="col-12">
+                                <label for="streetAddress" class="form-label">
+                                    <i class="fas fa-road me-1"></i>Street Address
+                                </label>
+                                <input type="text" class="form-control" id="streetAddress" placeholder="Street name, building number" required>
+                            </div>
+
+                            <!-- Additional Info -->
+                            <div class="col-12">
+                                <label for="additionalInfo" class="form-label">
+                                    <i class="fas fa-info-circle me-1"></i>Additional Information (Optional)
+                                </label>
+                                <textarea class="form-control" id="additionalInfo" rows="2" placeholder="Floor, apartment number, landmarks..."></textarea>
+                            </div>
+
+                            <!-- Postal Code -->
+                            <div class="col-md-6">
+                                <label for="postalCode" class="form-label">
+                                    <i class="fas fa-mailbox me-1"></i>Postal Code (Optional)
+                                </label>
+                                <input type="text" class="form-control" id="postalCode" placeholder="99010">
+                            </div>
+
+                            <!-- Set as Default -->
+                            <div class="col-md-6 d-flex align-items-end">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="isDefault">
+                                    <label class="form-check-label" for="isDefault">
+                                        Set as default address
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 d-flex gap-3 justify-content-end">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                <i class="fas fa-times me-2"></i>Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i>Save Address
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-include"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="navbar-include.js"></script>
+    <script src="shared.js"></script>
+    <script src="footer-include.js"></script>
+    <script src="footer-modern.js"></script>
+
+    <!-- Address Book Script -->
+    <script>
+        // Addresses data (loaded from localStorage or backend)
+        let addresses = [];
+
+        let currentEditId = null;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAddresses();
+        });
+
+        // Load and display addresses
+        function loadAddresses() {
+            const grid = document.getElementById('addressesGrid');
+            const emptyState = document.getElementById('emptyState');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+
+            // Simulate loading
+            loadingSpinner.classList.add('show');
+
+            setTimeout(() => {
+                loadingSpinner.classList.remove('show');
+
+                if (addresses.length === 0) {
+                    emptyState.style.display = 'block';
+                    grid.innerHTML = '';
+                } else {
+                    emptyState.style.display = 'none';
+                    grid.innerHTML = addresses.map(addr => createAddressCard(addr)).join('');
+                    
+                    // Add new address card
+                    grid.innerHTML += `
+                        <div class="address-card add-address-card" onclick="openAddressModal()">
+                            <div class="add-address-icon">
+                                <i class="fas fa-plus"></i>
+                            </div>
+                            <p class="add-address-text">Add New Address</p>
+                        </div>
+                    `;
+                }
+            }, 500);
+        }
+
+        // Create address card HTML
+        function createAddressCard(addr) {
+            const typeClass = addr.type.toLowerCase();
+            const typeIcon = addr.type === 'home' ? 'fa-home' : addr.type === 'work' ? 'fa-briefcase' : 'fa-map-pin';
+            
+            return `
+                <div class="address-card" data-id="${addr.id}">
+                    ${addr.isDefault ? '<div class="address-type default"><i class="fas fa-star"></i>Default</div>' : `<div class="address-type ${typeClass}"><i class="fas ${typeIcon}"></i>${addr.type}</div>`}
+                    
+                    <div class="address-details">
+                        <h5>${addr.name}</h5>
+                        <p class="address-text">
+                            ${addr.street}<br>
+                            ${addr.additional ? addr.additional + '<br>' : ''}
+                            ${addr.city}${addr.postal ? ', ' + addr.postal : ''}
+                        </p>
+                        <div class="address-phone">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>${addr.phone}</span>
+                        </div>
+                    </div>
+
+                    <div class="address-actions">
+                        <button class="btn-action btn-edit" onclick="editAddress(${addr.id})">
+                            <i class="fas fa-edit"></i>Edit
+                        </button>
+                        ${!addr.isDefault ? `
+                        <button class="btn-action btn-default" onclick="setDefaultAddress(${addr.id})">
+                            <i class="fas fa-star"></i>Default
+                        </button>` : ''}
+                        <button class="btn-action btn-delete" onclick="deleteAddress(${addr.id})">
+                            <i class="fas fa-trash"></i>Delete
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Open modal for new address
+        function openAddressModal() {
+            currentEditId = null;
+            document.getElementById('addressForm').reset();
+            document.getElementById('addressModalLabel').innerHTML = '<i class="fas fa-map-marker-alt me-2"></i>Add New Address';
+            const modal = new bootstrap.Modal(document.getElementById('addressModal'));
+            modal.show();
+        }
+
+        // Edit address
+        function editAddress(id) {
+            const address = addresses.find(a => a.id === id);
+            if (!address) return;
+
+            currentEditId = id;
+            document.getElementById('addressId').value = id;
+            document.getElementById('addressType').value = address.type;
+            document.getElementById('recipientName').value = address.name;
+            document.getElementById('phoneNumber').value = address.phone;
+            document.getElementById('city').value = address.city;
+            document.getElementById('streetAddress').value = address.street;
+            document.getElementById('additionalInfo').value = address.additional || '';
+            document.getElementById('postalCode').value = address.postal || '';
+            document.getElementById('isDefault').checked = address.isDefault;
+
+            document.getElementById('addressModalLabel').innerHTML = '<i class="fas fa-edit me-2"></i>Edit Address';
+            const modal = new bootstrap.Modal(document.getElementById('addressModal'));
+            modal.show();
+        }
+
+        // Set default address
+        function setDefaultAddress(id) {
+            addresses.forEach(addr => addr.isDefault = addr.id === id);
+            loadAddresses();
+            showToast('Default address updated successfully!', 'success');
+        }
+
+        // Delete address
+        function deleteAddress(id) {
+            if (confirm('Are you sure you want to delete this address?')) {
+                addresses = addresses.filter(a => a.id !== id);
+                loadAddresses();
+                showToast('Address deleted successfully!', 'success');
+            }
+        }
+
+        // Handle form submission
+        document.getElementById('addressForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = {
+                id: currentEditId || Date.now(),
+                type: document.getElementById('addressType').value,
+                name: document.getElementById('recipientName').value,
+                phone: document.getElementById('phoneNumber').value,
+                city: document.getElementById('city').value,
+                street: document.getElementById('streetAddress').value,
+                additional: document.getElementById('additionalInfo').value,
+                postal: document.getElementById('postalCode').value,
+                isDefault: document.getElementById('isDefault').checked
+            };
+
+            if (currentEditId) {
+                // Update existing
+                const index = addresses.findIndex(a => a.id === currentEditId);
+                addresses[index] = formData;
+                showToast('Address updated successfully!', 'success');
+            } else {
+                // Add new
+                if (formData.isDefault) {
+                    addresses.forEach(a => a.isDefault = false);
+                }
+                addresses.push(formData);
+                showToast('Address added successfully!', 'success');
+            }
+
+            loadAddresses();
+            bootstrap.Modal.getInstance(document.getElementById('addressModal')).hide();
+        });
+
+        // Toast notification
+        function showToast(message, type) {
+            // Simple alert for now (you can implement a better toast notification)
+            console.log(`${type}: ${message}`);
+        }
+    </script>
+</body>
+</html>

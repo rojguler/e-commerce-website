@@ -1,0 +1,606 @@
+/* ===================================
+   BADGES, LABELS & SOCIAL PROOF
+   Modern e-commerce UI elements
+   =================================== */
+
+/* ===================================
+   PRODUCT BADGES
+   =================================== */
+
+/* Badge container on product cards */
+.product-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Base badge styles */
+.badge-label {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  animation: badgePop 0.3s ease-out;
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* NEW badge */
+.badge-new {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+/* SALE badge */
+.badge-sale {
+  background: linear-gradient(135deg, #db4444 0%, #ff6b6b 100%);
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+/* HOT badge */
+.badge-hot {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.badge-hot::before {
+  content: '🔥';
+  margin-right: 4px;
+}
+
+.badge-hot::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  animation: rotate 3s linear infinite;
+}
+
+/* Discount percentage badge */
+.badge-discount {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: #333;
+  font-size: 14px;
+  font-weight: 800;
+  min-width: 50px;
+  text-align: center;
+}
+
+/* LIMITED badge */
+.badge-limited {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+}
+
+/* BESTSELLER badge */
+.badge-bestseller {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: #333;
+  font-weight: 800;
+}
+
+.badge-bestseller::before {
+  content: '⭐';
+  margin-right: 4px;
+}
+
+/* OUT OF STOCK badge */
+.badge-out-of-stock {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8px 16px;
+}
+
+/* ===================================
+   RATING STARS
+   =================================== */
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  color: #ddd;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.star.filled {
+  color: #ffc107;
+  text-shadow: 0 0 5px rgba(255, 193, 7, 0.5);
+}
+
+.star.half-filled {
+  background: linear-gradient(90deg, #ffc107 50%, #ddd 50%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hover effect for interactive ratings */
+.stars.interactive .star:hover,
+.stars.interactive .star:hover ~ .star {
+  color: #ffc107;
+  transform: scale(1.2);
+}
+
+.rating-count {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+}
+
+.rating-count:hover {
+  color: #db4444;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ===================================
+   COUNTDOWN TIMER
+   =================================== */
+
+.countdown-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #db4444 0%, #ff6b6b 100%);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(219, 68, 68, 0.3);
+  color: white;
+  margin: 15px 0;
+}
+
+.countdown-label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.countdown-timer {
+  display: flex;
+  gap: 8px;
+}
+
+.countdown-segment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 50px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.countdown-number {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.countdown-text {
+  font-size: 10px;
+  text-transform: uppercase;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+.countdown-separator {
+  font-size: 24px;
+  font-weight: 800;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Small countdown variant */
+.countdown-small {
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.countdown-small .countdown-number {
+  font-size: 18px;
+}
+
+/* ===================================
+   SOCIAL PROOF NOTIFICATIONS
+   =================================== */
+
+/* Floating notification */
+.social-proof-notification {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  max-width: 350px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1000;
+  animation: slideInLeft 0.5s ease-out;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.social-proof-notification:hover {
+  transform: translateX(5px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-400px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.social-proof-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.social-proof-content {
+  flex: 1;
+}
+
+.social-proof-text {
+  font-size: 14px;
+  color: #333;
+  margin: 0 0 4px 0;
+  font-weight: 500;
+}
+
+.social-proof-time {
+  font-size: 12px;
+  color: #999;
+  margin: 0;
+}
+
+.social-proof-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.social-proof-close:hover {
+  color: #333;
+}
+
+/* ===================================
+   LIVE VIEWER COUNT
+   =================================== */
+
+.live-viewers {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(219, 68, 68, 0.1);
+  border-radius: 20px;
+  font-size: 13px;
+  color: #db4444;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #db4444;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.live-viewers:hover {
+  background: rgba(219, 68, 68, 0.15);
+}
+
+/* ===================================
+   STOCK INDICATOR
+   =================================== */
+
+.stock-indicator {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.stock-bar-container {
+  height: 6px;
+  background: #f0f0f0;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.stock-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #43e97b 0%, #38f9d7 100%);
+  border-radius: 10px;
+  transition: width 0.5s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stock-bar.low {
+  background: linear-gradient(90deg, #fa709a 0%, #fee140 100%);
+}
+
+.stock-bar.critical {
+  background: linear-gradient(90deg, #db4444 0%, #ff6b6b 100%);
+  animation: pulse 1.5s infinite;
+}
+
+.stock-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: shimmer 2s infinite;
+}
+
+.stock-text {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #666;
+}
+
+.stock-text.low {
+  color: #fa709a;
+  font-weight: 600;
+}
+
+.stock-text.critical {
+  color: #db4444;
+  font-weight: 700;
+}
+
+/* ===================================
+   URGENCY MESSAGES
+   =================================== */
+
+.urgency-message {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #fff3cd;
+  border: 1px solid #ffeeba;
+  border-left: 4px solid #ffc107;
+  border-radius: 8px;
+  color: #856404;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 10px 0;
+  animation: shake 3s infinite;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-2px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(2px);
+  }
+}
+
+.urgency-message.critical {
+  background: #f8d7da;
+  border-color: #f5c6cb;
+  border-left-color: #db4444;
+  color: #721c24;
+}
+
+.urgency-icon {
+  font-size: 16px;
+}
+
+/* ===================================
+   SALES COUNTER
+   =================================== */
+
+.sales-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 20px;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 8px 0;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.sales-icon {
+  font-size: 16px;
+}
+
+.sales-number {
+  font-weight: 800;
+  font-size: 16px;
+}
+
+/* ===================================
+   RECENTLY VIEWED
+   =================================== */
+
+.recently-viewed-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
+}
+
+/* ===================================
+   TRUST BADGES
+   =================================== */
+
+.trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #495057;
+  font-weight: 600;
+}
+
+.trust-badge i {
+  font-size: 18px;
+  color: #28a745;
+}
+
+.trust-badge:hover {
+  background: #e9ecef;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ===================================
+   PRICE DROP INDICATOR
+   =================================== */
+
+.price-drop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #d4edda;
+  border: 1px solid #c3e6cb;
+  border-radius: 6px;
+  color: #155724;
+  font-size: 12px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+
+.price-drop-icon {
+  color: #28a745;
+  font-size: 14px;
+  animation: bounce 1s infinite;
+}
+
+/* ===================================
+   RESPONSIVE ADJUSTMENTS
+   =================================== */
+
+@media (max-width: 768px) {
+  .social-proof-notification {
+    left: 10px;
+    right: 10px;
+    max-width: calc(100% - 20px);
+    bottom: 10px;
+  }
+  
+  .countdown-segment {
+    min-width: 40px;
+    padding: 6px;
+  }
+  
+  .countdown-number {
+    font-size: 20px;
+  }
+  
+  .product-badges {
+    top: 5px;
+    left: 5px;
+    gap: 5px;
+  }
+  
+  .badge-label {
+    padding: 4px 8px;
+    font-size: 10px;
+  }
+}
+

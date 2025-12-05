@@ -1,0 +1,454 @@
+/* ===================================
+   APPLE-INSPIRED MINIMAL FOOTER
+   Clean, Professional, Premium Design
+   =================================== */
+
+/* Main Footer Container */
+.modern-footer {
+  background: #f9fafb;
+  color: #6b7280;
+  margin-top: auto;
+  width: 100%;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* Footer Main Section */
+.footer-main {
+  padding: 64px 0 48px;
+}
+
+/* Footer Brand Section */
+.footer-brand {
+  padding-right: 20px;
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+
+.brand-tagline {
+  font-size: 13px;
+  color: #E11D48;
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.brand-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+/* Social Media Icons - Apple minimal */
+.social-media {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.social-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+  font-size: 15px;
+  transition: all var(--transition-fast);
+  border: 1px solid #e5e7eb;
+  text-decoration: none;
+}
+
+.social-icon:hover {
+  background: #E11D48;
+  border-color: #E11D48;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(225, 29, 72, 0.2);
+}
+
+/* Footer Columns */
+.footer-column {
+  margin-bottom: 20px;
+}
+
+.column-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Footer Links - Clean minimal */
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 10px;
+}
+
+.footer-links a {
+  color: #6b7280;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color var(--transition-fast);
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: #E11D48;
+}
+
+/* Contact Info - Minimal */
+.contact-info {
+  margin-bottom: 24px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.contact-item i {
+  width: 16px;
+  height: 16px;
+  color: #E11D48;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+.contact-item a {
+  color: #6b7280;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.contact-item a:hover {
+  color: #E11D48;
+}
+
+/* Newsletter Box - Apple clean style */
+.newsletter-box {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.newsletter-text {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.newsletter-form .input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletter-input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  color: #111827;
+  font-size: 14px;
+  transition: all var(--transition-fast);
+}
+
+.newsletter-input::placeholder {
+  color: #9ca3af;
+}
+
+.newsletter-input:focus {
+  outline: none;
+  border-color: #E11D48;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.1);
+}
+
+.newsletter-btn {
+  width: 44px;
+  height: 44px;
+  background: #E11D48;
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.newsletter-btn:hover {
+  background: #BE123C;
+  transform: scale(1.05);
+}
+
+.newsletter-btn:active {
+  transform: scale(0.98);
+}
+
+/* Footer Bottom Bar - Minimal */
+.footer-bottom {
+  background: #ffffff;
+  padding: 20px 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.bottom-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Copyright */
+.copyright p {
+  margin: 0;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* Payment Methods - Clean icons */
+.payment-methods {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.payment-label {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-right: 4px;
+}
+
+.payment-icons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.payment-icons i {
+  font-size: 22px;
+  color: #d1d5db;
+  transition: color var(--transition-fast);
+}
+
+.payment-icons i:hover {
+  color: #6b7280;
+}
+
+/* Legal Links - Minimal */
+.legal-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.legal-links a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 13px;
+  transition: color var(--transition-fast);
+}
+
+.legal-links a:hover {
+  color: #E11D48;
+}
+
+.legal-links .separator {
+  color: #d1d5db;
+  font-size: 13px;
+  user-select: none;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 991px) {
+  .footer-main {
+    padding: 48px 0 32px;
+  }
+
+  .footer-brand {
+    padding-right: 0;
+    margin-bottom: 32px;
+  }
+
+  .brand-name {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-main {
+    padding: 40px 0 24px;
+  }
+
+  .brand-name {
+    font-size: 20px;
+  }
+
+  .social-media {
+    justify-content: flex-start;
+  }
+
+  .social-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .newsletter-box {
+    padding: 16px;
+  }
+
+  .newsletter-input {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+
+  .newsletter-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 14px;
+  }
+
+  /* Footer Bottom - Stack on Mobile */
+  .bottom-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .payment-methods {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .legal-links {
+    justify-content: center;
+  }
+
+  .copyright,
+  .payment-methods,
+  .legal-links {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-main {
+    padding: 32px 0 20px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .column-title {
+    font-size: 12px;
+    margin-bottom: 14px;
+  }
+
+  .footer-links a {
+    font-size: 13px;
+  }
+
+  .contact-item {
+    font-size: 13px;
+  }
+
+  .payment-icons i {
+    font-size: 20px;
+  }
+
+  .legal-links {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .legal-links .separator {
+    display: none;
+  }
+}
+
+/* ===================================
+   ACCESSIBILITY
+   =================================== */
+
+.social-icon:focus,
+.footer-links a:focus,
+.contact-item a:focus,
+.newsletter-input:focus,
+.newsletter-btn:focus,
+.legal-links a:focus {
+  outline: 2px solid #E11D48;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .modern-footer {
+    border-top: 2px solid #111827;
+  }
+
+  .social-icon,
+  .newsletter-box {
+    border-width: 2px;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .modern-footer {
+    background: #ffffff;
+    color: #000000;
+    border-top: 1px solid #000000;
+  }
+
+  .social-media,
+  .newsletter-box,
+  .payment-methods {
+    display: none;
+  }
+}

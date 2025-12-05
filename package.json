@@ -1,0 +1,56 @@
+{
+  "name": "smartgear-ecommerce",
+  "version": "1.0.0",
+  "description": "A modern, full-stack e-commerce platform built with Node.js, Express, MySQL, and vanilla JavaScript",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "seed": "node backend/seed-products.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ecommerce",
+    "e-commerce",
+    "shopping",
+    "nodejs",
+    "express",
+    "mysql",
+    "javascript",
+    "fullstack",
+    "web-development",
+    "rest-api",
+    "jwt",
+    "authentication",
+    "shopping-cart",
+    "wishlist",
+    "order-management"
+  ],
+  "author": "Rojin Güler",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/smartgear-ecommerce.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/smartgear-ecommerce/issues"
+  },
+  "homepage": "https://github.com/yourusername/smartgear-ecommerce#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.1",
+    "mysql2": "^3.15.2",
+    "sequelize": "^6.37.7"
+  },
+  "devDependencies": {
+    "axios": "^1.12.2",
+    "nodemon": "^3.1.10"
+  }
+}

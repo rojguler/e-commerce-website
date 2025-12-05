@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press & Media - SmartGear</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"/>
+    <link rel="stylesheet" href="navbar-styles.css"/>
+    <link rel="stylesheet" href="footer-modern.css"/>
+    
+    <style>
+        .press-hero {
+            background: #ffffff;
+            color: #111827;
+            padding: 80px 0; border-bottom: 1px solid #e5e7eb;
+            text-align: center;
+        }
+
+        .press-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .press-section {
+            padding: 60px 0;
+        }
+
+        .press-release {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid #E11D48;
+        }
+
+        .press-date {
+            color: #E11D48;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .media-kit-btn {
+            padding: 16px 32px;
+            background: #ffffff;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .press-hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar-include"></div>
+
+    <section class="press-hero">
+        <div class="container">
+            <h1><i class="fas fa-newspaper me-3"></i>Press & Media</h1>
+            <p>Latest news and press releases from SmartGear</p>
+        </div>
+    </section>
+
+    <section class="press-section">
+        <div class="container">
+            <h2 class="mb-5">Recent Press Releases</h2>
+
+            <div class="press-release">
+                <div class="press-date">January 10, 2025</div>
+                <h3>SmartGear Expands Product Line with Latest Tech Innovations</h3>
+                <p>SmartGear announces the addition of over 500 new products to its catalog, including the latest smartphones, gaming consoles, and smart home devices. The expansion reinforces SmartGear's commitment to providing cutting-edge technology to customers worldwide.</p>
+            </div>
+
+            <div class="press-release">
+                <div class="press-date">December 15, 2024</div>
+                <h3>SmartGear Achieves Carbon Neutral Shipping</h3>
+                <p>In a major sustainability milestone, SmartGear has achieved carbon-neutral shipping across all delivery zones. This initiative includes partnerships with eco-friendly shipping providers and investment in carbon offset programs.</p>
+            </div>
+
+            <div class="press-release">
+                <div class="press-date">November 20, 2024</div>
+                <h3>SmartGear Opens New Distribution Center in Cyprus</h3>
+                <p>To better serve Mediterranean customers, SmartGear has opened a state-of-the-art distribution center in Nicosia, TRNC. The 50,000 square foot facility will enable faster delivery times and improved customer service.</p>
+            </div>
+
+            <div class="press-release">
+                <div class="press-date">October 5, 2024</div>
+                <h3>SmartGear Wins "Best E-Commerce Platform" Award</h3>
+                <p>SmartGear has been recognized with the prestigious "Best E-Commerce Platform 2024" award at the Digital Commerce Summit. The award highlights our commitment to user experience and customer satisfaction.</p>
+            </div>
+
+            <div class="contact-box">
+                <h3>Media Inquiries</h3>
+                <p>For press inquiries, interviews, or media kits, please contact:</p>
+                <p style="font-size: 1.2rem; font-weight: 600; margin: 24px 0;">press@smartgear.com</p>
+                <button class="media-kit-btn">
+                    <i class="fas fa-download"></i>
+                    Download Media Kit
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer-include"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="navbar-include.js"></script>
+    <script src="footer-include.js"></script>
+    <script src="footer-modern.js"></script>
+</body>
+</html>
+

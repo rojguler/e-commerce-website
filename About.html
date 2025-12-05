@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - SmartGear</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css"/>
+    <link rel="stylesheet" href="navbar-styles.css"/>
+    <link rel="stylesheet" href="footer-modern.css"/>
+    
+    <!-- About Page Styles -->
+    <style>
+        /* Hero Section - Clean and minimal */
+        .about-hero {
+            background: #ffffff;
+            padding: 100px 0 80px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .about-hero h1 {
+            font-size: 56px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+        }
+
+        .about-hero p {
+            font-size: 20px;
+            color: #6b7280;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Story Section */
+        .story-section {
+            padding: 100px 0;
+            background: #ffffff;
+        }
+
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .story-text h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .story-text p {
+            font-size: 17px;
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .story-image {
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: #f9fafb;
+            padding: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 14px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            border-color: #E11D48;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #E11D48;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 100px 0;
+            background: #ffffff;
+        }
+
+        .values-section h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: #111827;
+            text-align: center;
+            margin-bottom: 64px;
+            letter-spacing: -1px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            text-align: center;
+        }
+
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: #f9fafb;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 32px;
+            color: #E11D48;
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover .value-icon {
+            background: #E11D48;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .value-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+
+        .value-card p {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 100px 0;
+            background: #f9fafb;
+        }
+
+        .team-section h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: #111827;
+            text-align: center;
+            margin-bottom: 64px;
+            letter-spacing: -1px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member-image {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 20px;
+            border: 3px solid #e5e7eb;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover .team-member-image {
+            border-color: #E11D48;
+            transform: scale(1.05);
+        }
+
+        .team-member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-member h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 6px;
+        }
+
+        .team-member p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: #ffffff;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 40px;
+        }
+
+        .cta-btn {
+            padding: 16px 40px;
+            background: #E11D48;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(225, 29, 72, 0.2);
+            text-decoration: none;
+        }
+
+        .cta-btn:hover {
+            background: #BE123C;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .story-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 40px;
+            }
+
+            .story-text h2,
+            .values-section h2,
+            .team-section h2,
+            .cta-section h2 {
+                font-size: 32px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <div class="navbar-include"></div>
+
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <h1>About SmartGear</h1>
+            <p>Your trusted partner for premium technology products. We're passionate about bringing the latest innovations to tech enthusiasts worldwide.</p>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-content">
+                <div class="story-text">
+                    <h2>Our Story</h2>
+                    <p>Founded in 2024, SmartGear began with a simple mission: to make premium technology accessible to everyone in North Cyprus and beyond.</p>
+                    <p>What started as a small online shop has grown into the region's premier technology marketplace, serving over 300,000 satisfied customers.</p>
+                    <p>We've built lasting partnerships with the world's leading tech brands, ensuring you get authentic products with full warranty coverage and exceptional customer service.</p>
+                    <p>Today, SmartGear offers over 1,000 carefully curated products from 100+ trusted brands, delivered through our network of 1,500 verified sellers.</p>
+                </div>
+                <div class="story-image">
+                    <img src="Gallery/Icons/aboutpageimg.jpg" alt="SmartGear Story">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">1,500+</div>
+                    <div class="stat-label">Trusted Sellers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Premium Brands</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">300K+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1K+</div>
+                    <div class="stat-label">Products Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <h2>Our Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Quality First</h3>
+                    <p>We partner only with authentic brands and verified sellers to ensure every product meets the highest standards.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Customer Focused</h3>
+                    <p>Your satisfaction is our priority. We're here to help with every step of your shopping journey.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>We stay ahead of tech trends to bring you the latest and greatest products as soon as they're available.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Trust & Security</h3>
+                    <p>Shop with confidence knowing your data is protected and every transaction is secure.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your tech fast with our reliable shipping partners and real-time order tracking.</p>
+                </div>
+
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Our expert support team is always available to answer your questions and solve any issues.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container">
+            <h2>Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="team-member-image">
+                        <div style="width: 100%; height: 100%; background: #f9fafb; display: flex; align-items: center; justify-content: center; font-size: 48px; color: #d1d5db;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h4>Alex Johnson</h4>
+                    <p>CEO & Founder</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-image">
+                        <div style="width: 100%; height: 100%; background: #f9fafb; display: flex; align-items: center; justify-content: center; font-size: 48px; color: #d1d5db;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h4>Sarah Martinez</h4>
+                    <p>Chief Technology Officer</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-image">
+                        <div style="width: 100%; height: 100%; background: #f9fafb; display: flex; align-items: center; justify-content: center; font-size: 48px; color: #d1d5db;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h4>Michael Chen</h4>
+                    <p>Head of Operations</p>
+                </div>
+
+                <div class="team-member">
+                    <div class="team-member-image">
+                        <div style="width: 100%; height: 100%; background: #f9fafb; display: flex; align-items: center; justify-content: center; font-size: 48px; color: #d1d5db;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <h4>Emma Williams</h4>
+                    <p>Customer Success Lead</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Upgrade Your Tech?</h2>
+            <p>Explore our curated collection of premium technology products</p>
+            <a href="Products.html" class="cta-btn">
+                <i class="fas fa-shopping-bag"></i>
+                Shop Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="footer-include"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="navbar-include.js"></script>
+    <script src="shared.js"></script>
+    <script src="footer-include.js"></script>
+    <script src="footer-modern.js"></script>
+</body>
+</html>
