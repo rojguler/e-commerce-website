@@ -8,6 +8,42 @@ A modern, full-stack e-commerce platform built with Node.js, Express, MySQL, and
 - **Backend API**: `http://localhost:5000`
 - **API Documentation**: `http://localhost:5000/`
 
+## 📸 Screenshots
+
+### 🏠 Homepage
+![Homepage](screenshots/smhomepaage.png)
+
+### 🛍️ Products Page
+![Products Page](screenshots/smproductpage.png)
+
+### 🛒 Shopping Cart
+![Shopping Cart](screenshots/smcartpage.png)
+
+### ❤️ Wishlist
+![Wishlist](screenshots/smwishlistpgae.png)
+
+### 🔐 Authentication
+![Login Page](screenshots/smloginpage.png)
+![Sign Up Page](screenshots/smsigninpage.png)
+
+### 👤 User Account
+![Account Page](screenshots/smaccountpage.png)
+![Address Book](screenshots/smaddressbookpage.png)
+![Track Order](screenshots/smtrackorderpage.png)
+
+### 💳 Checkout & Payment
+![Payment Options](screenshots/smpaymentoptionspage.png)
+
+### 📄 Additional Pages
+![About Us](screenshots/smaboutusoage.png)
+![Contact Us](screenshots/smcontactuspage.png)
+![Help Center](screenshots/smhelpcenterpage.png)
+![Returns & Exchange](screenshots/smreturnsandexhangepage.png)
+![Warranty](screenshots/smwarrantypage.png)
+![Careers](screenshots/smcareerspage.png)
+![Partners](screenshots/smpartnerpage.png)
+![Press](screenshots/smpresspage.png)
+
 ## ✨ Features
 
 ### 🛍️ **Product Management**
