@@ -8,42 +8,6 @@ A modern, full-stack e-commerce platform built with Node.js, Express, MySQL, and
 - **Backend API**: `http://localhost:5000`
 - **API Documentation**: `http://localhost:5000/`
 
-## 📸 Screenshots
-
-### 🏠 Homepage
-![Homepage](screenshots/smhomepaage.png)
-
-### 🛍️ Products Page
-![Products Page](screenshots/smproductpage.png)
-
-### 🛒 Shopping Cart
-![Shopping Cart](screenshots/smcartpage.png)
-
-### ❤️ Wishlist
-![Wishlist](screenshots/smwishlistpgae.png)
-
-### 🔐 Authentication
-![Login Page](screenshots/smloginpage.png)
-![Sign Up Page](screenshots/smsigninpage.png)
-
-### 👤 User Account
-![Account Page](screenshots/smaccountpage.png)
-![Address Book](screenshots/smaddressbookpage.png)
-![Track Order](screenshots/smtrackorderpage.png)
-
-### 💳 Checkout & Payment
-![Payment Options](screenshots/smpaymentoptionspage.png)
-
-### 📄 Additional Pages
-![About Us](screenshots/smaboutusoage.png)
-![Contact Us](screenshots/smcontactuspage.png)
-![Help Center](screenshots/smhelpcenterpage.png)
-![Returns & Exchange](screenshots/smreturnsandexhangepage.png)
-![Warranty](screenshots/smwarrantypage.png)
-![Careers](screenshots/smcareerspage.png)
-![Partners](screenshots/smpartnerpage.png)
-![Press](screenshots/smpresspage.png)
-
 ## ✨ Features
 
 ### 🛍️ **Product Management**
@@ -160,7 +124,7 @@ cd backend
 npm install
 
 # Create .env file
-cp ENV-TEMPLATE.txt .env
+# Create .env file from the configuration below
 
 # Configure your .env file with:
 # DB_HOST=localhost
@@ -244,55 +208,22 @@ node backend/seed-products.js
 
 ```
 smartgear-ecommerce/
-├── backend/
-│   ├── config/
-│   │   └── db.js                 # Database configuration
-│   ├── middleware/
-│   │   ├── auth.js               # Authentication middleware
-│   │   ├── validation.js         # Request validation
-│   │   ├── validationRules.js    # Validation rules
-│   │   └── errorHandler.js       # Error handling
-│   ├── models/
-│   │   ├── User.js               # User model
-│   │   ├── Product.js            # Product model
-│   │   ├── Cart.js               # Cart model
-│   │   ├── Wishlist.js           # Wishlist model
-│   │   ├── Order.js              # Order model
-│   │   ├── OrderItem.js          # Order items model
-│   │   └── Address.js            # Address model
-│   ├── routes/
-│   │   ├── auth.js               # Authentication routes
-│   │   ├── products.js           # Product routes
-│   │   ├── cart.js               # Cart routes
-│   │   ├── wishlist.js           # Wishlist routes
-│   │   ├── orders.js             # Order routes
-│   │   └── addresses.js          # Address routes
-│   ├── server.js                 # Main server file
-│   ├── seed-products.js          # Database seeding script
-│   └── package.json              # Backend dependencies
-├── frontend/
-│   ├── homepage.html             # Landing page
-│   ├── Products.html             # Product catalog
-│   ├── Checkout.html             # Checkout process
-│   ├── account.html              # User account
-│   ├── track-order.html          # Order tracking
-│   ├── login.html                # Login page
-│   ├── sign-up.html              # Registration page
-│   ├── cart.html                 # Shopping cart
-│   ├── wishlist.html             # Wishlist page
-│   ├── styles.css                # Main stylesheet
-│   ├── navbar-styles.css         # Navigation styles
-│   ├── footer-modern.css         # Footer styles
-│   ├── config.js                 # API configuration
-│   ├── Products.js               # Product functionality
-│   ├── homepage.js               # Homepage functionality
-│   ├── shared.js                 # Shared utilities
-│   └── navbar-include.js         # Navigation functionality
-├── Gallery/                      # Product images
-├── .env                          # Environment variables
-├── ENV-TEMPLATE.txt              # Environment template
-├── package.json                  # Root package.json
-└── README.md                     # This file
+├── backend/                  # Node.js/Express API
+│   ├── config/               # Database configuration
+│   ├── middleware/           # Auth and validation middleware
+│   ├── models/               # Sequelize models
+│   ├── routes/               # API routes
+│   └── server.js             # API entry point
+├── frontend/                 # Frontend assets
+│   ├── Gallery/              # Images and icons
+│   ├── *.html                # User interface pages
+│   ├── *.css                 # Styling
+│   └── *.js                  # Frontend logic
+├── .github/                  # GitHub configuration
+│   └── workflows/            # CI/CD pipelines
+├── server.js                 # Frontend static file server
+├── package.json              # Project dependencies
+└── README.md                 # Project overview
 ```
 
 ## 🎨 Design Features
